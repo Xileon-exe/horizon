@@ -1577,7 +1577,7 @@ impl Game<'_> {
     }
     /// `ChatScreen.mouseDragged`: a drag that began in the input box moves its selection end.
     pub(super) fn chat_drag(&mut self) {
-        if self.drag_button != Some(MouseButton::Left) {
+        if self.drag_button != Some(MouseButton::Left) || self.prompt_open() {
             return;
         }
         let x = self.cursor.input().0 as f64;
